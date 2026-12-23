@@ -1,0 +1,23 @@
+name: Check agents.json
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check agents.json
+        run: node scripts/check-agents.mjs
+      - name: Check app.js parses
+        run: node --check app.js

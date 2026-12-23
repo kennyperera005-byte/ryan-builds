@@ -1,0 +1,340 @@
+{
+  "site": {
+    "statusUpdated": "Dec 20, 2026",
+    "repoUrl": "https://github.com/kennyperera005-byte/ryan-builds"
+  },
+  "departments": [
+    {
+      "id": "core",
+      "name": "Core",
+      "hub": true,
+      "blurb": "Pulls everything together at the start of the day, when asked."
+    },
+    {
+      "id": "forge",
+      "name": "Forge",
+      "blurb": "Words, testing, design checks and research for the product."
+    },
+    {
+      "id": "beacon",
+      "name": "Beacon",
+      "blurb": "Drafts for sharing the idea with people, with nothing sent."
+    },
+    {
+      "id": "mint",
+      "name": "Mint",
+      "blurb": "Numbers with their assumptions showing."
+    },
+    {
+      "id": "bastion",
+      "name": "Bastion",
+      "blurb": "Legal prep, security and tone checks, not legal advice."
+    },
+    {
+      "id": "juno",
+      "name": "Juno",
+      "blurb": "Project Juno, an app in early build, translations in community draft."
+    },
+    {
+      "id": "dockyard",
+      "name": "Dockyard",
+      "blurb": "How things run day to day."
+    },
+    {
+      "id": "babel",
+      "name": "Babel",
+      "blurb": "Project Babel, a UI kit in three languages, translations in community draft."
+    }
+  ],
+  "agents": [
+    {
+      "id": "nexus",
+      "name": "Nexus",
+      "role": "Chief of staff",
+      "department": "core",
+      "focus": "The morning brief: where things stand, what's blocked, and the top three priorities.",
+      "status": {
+        "doing": "Keeping the open decisions in one list.",
+        "next": "The next morning brief, when asked.",
+        "done": "Pulled the team's sprint notes into one plan."
+      }
+    },
+    {
+      "id": "quill",
+      "name": "Quill",
+      "role": "Copywriter",
+      "department": "forge",
+      "focus": "Writing and checking the words people see: warm, plain, never hype.",
+      "status": {
+        "doing": "Checking the wording on this page.",
+        "next": "A voice pass on the app's screens.",
+        "done": "Voice-checked the sprint report's pitch, posts and support replies."
+      }
+    },
+    {
+      "id": "probe",
+      "name": "Probe",
+      "role": "QA",
+      "department": "forge",
+      "focus": "Turning click-test notes into clear bug reports.",
+      "status": {
+        "next": "Writing up the results of the next click-test.",
+        "done": "Planned tests for real phones, late-night timing and empty screens."
+      }
+    },
+    {
+      "id": "scout",
+      "name": "Scout",
+      "role": "Researcher",
+      "department": "forge",
+      "focus": "Short briefs built from public information only.",
+      "status": {
+        "next": "Reading two free studies about Project Ember's market.",
+        "done": "Ranked the five biggest things we still don't know."
+      }
+    },
+    {
+      "id": "pixel",
+      "name": "Pixel",
+      "role": "Design QA",
+      "department": "forge",
+      "focus": "Checks layouts, type, colour contrast, touch targets and motion against each project's design rules.",
+      "status": {
+        "next": "Will review this page's layout when asked.",
+        "done": "Wrote a trial plan for a design-review skill. Nothing installed."
+      }
+    },
+    {
+      "id": "envoy",
+      "name": "Envoy",
+      "role": "Sales",
+      "department": "beacon",
+      "focus": "Pitch drafts and honest answers to hard questions.",
+      "status": {
+        "next": "Updating the pitch as details are settled.",
+        "done": "Drafted a pitch and honest answers to eight hard questions."
+      }
+    },
+    {
+      "id": "signal",
+      "name": "Signal",
+      "role": "Marketing",
+      "department": "beacon",
+      "focus": "Content plans with honest claims only.",
+      "status": {
+        "next": "Fitting the plan to a final launch day.",
+        "done": "Drafted a 30-day content plan. Nothing posted."
+      }
+    },
+    {
+      "id": "ledger",
+      "name": "Ledger",
+      "role": "Finance",
+      "department": "mint",
+      "focus": "Working through the numbers, with every assumption labelled.",
+      "status": {
+        "next": "Updating the model as real numbers replace estimates.",
+        "done": "Built a launch cost model with every assumption labelled."
+      }
+    },
+    {
+      "id": "tally",
+      "name": "Tally",
+      "role": "Accounting",
+      "department": "mint",
+      "focus": "Bookkeeping groundwork and month-end checklists. Not tax advice.",
+      "status": {
+        "next": "A month-end checklist.",
+        "done": "Drafted a starter chart of accounts."
+      }
+    },
+    {
+      "id": "clause",
+      "name": "Clause",
+      "role": "Legal prep",
+      "department": "bastion",
+      "focus": "Tidy question lists for a real lawyer. Not legal advice.",
+      "status": {
+        "next": "Keeping the list current as drafts change.",
+        "done": "Prepared a checklist of questions for a local lawyer."
+      }
+    },
+    {
+      "id": "cipher",
+      "name": "Cipher",
+      "role": "Security",
+      "department": "bastion",
+      "focus": "Security checks, and a careful look before anything is committed.",
+      "status": {
+        "doing": "Checking this page for private details before it goes public.",
+        "next": "Reviewing anything that touches sign-in or personal data.",
+        "done": "Audited the repo and reviewed commits before they went in."
+      }
+    },
+    {
+      "id": "relay",
+      "name": "Relay",
+      "role": "Operations",
+      "department": "dockyard",
+      "focus": "Step-by-step runbooks for how things work on the ground.",
+      "status": {
+        "next": "A checklist for welcoming new businesses to Project Ember.",
+        "done": "Drafted a launch-week runbook."
+      }
+    },
+    {
+      "id": "gauge",
+      "name": "Gauge",
+      "role": "Data",
+      "department": "dockyard",
+      "focus": "Deciding what to measure, and keeping reports honest.",
+      "status": {
+        "next": "A simple dashboard plan.",
+        "done": "Chose eight honest measures to watch at launch."
+      }
+    },
+    {
+      "id": "vector",
+      "name": "Vector",
+      "role": "Product",
+      "department": "dockyard",
+      "focus": "Ranking what to build next, with the reasons written down.",
+      "status": {
+        "next": "Shaping the next batch of app changes.",
+        "done": "Ranked the fix list by what matters most for launch."
+      }
+    },
+    {
+      "id": "echo",
+      "name": "Echo",
+      "role": "Support",
+      "department": "dockyard",
+      "focus": "Kind, clear drafts for replying to people's questions.",
+      "status": {
+        "next": "Growing the replies into a full FAQ.",
+        "done": "Drafted eight support replies, and when to pass a question to the owner."
+      }
+    },
+    {
+      "id": "lexicon",
+      "name": "Lexicon",
+      "role": "Language lead",
+      "department": "babel",
+      "focus": "The shared glossary, the tone of every string, and honest translation labels.",
+      "status": {
+        "next": "Ready to update the glossary once native speakers review it.",
+        "done": "Drafted a 26-word glossary in two languages, every term labelled community draft."
+      }
+    },
+    {
+      "id": "syntax",
+      "name": "Syntax",
+      "role": "i18n engineer",
+      "department": "babel",
+      "focus": "How text gets into the interface: string files, plurals, dates, numbers and tests.",
+      "status": {
+        "next": "Real-phone tests for dates and numbers.",
+        "done": "Set up a string check and 21 unit tests."
+      }
+    },
+    {
+      "id": "glyph",
+      "name": "Glyph",
+      "role": "Typography lead",
+      "department": "babel",
+      "focus": "Fonts, font licences and type that works for three scripts together.",
+      "status": {
+        "next": "Checking line heights on real Android phones.",
+        "done": "Chose and licence-checked the fonts for all three scripts."
+      }
+    },
+    {
+      "id": "prism",
+      "name": "Prism",
+      "role": "UI/UX design lead",
+      "department": "juno",
+      "focus": "Colours, logo, spacing and motion that feel calm and professional, never childish, in three languages.",
+      "status": {
+        "doing": "Keeping Project Juno's screens calm, clear and readable in three languages.",
+        "done": "Chose a colour palette and a drawn logo."
+      }
+    },
+    {
+      "id": "keystone",
+      "name": "Keystone",
+      "role": "Authentication",
+      "department": "juno",
+      "focus": "Who someone is and how they prove it: email and third-party sign-in, sessions and password resets.",
+      "status": {
+        "next": "Getting the app ready for two-step sign-in.",
+        "done": "Built email and third-party sign-in and a new-password screen."
+      }
+    },
+    {
+      "id": "sync",
+      "name": "Sync",
+      "role": "Offline sync",
+      "department": "juno",
+      "focus": "Keeping a phone and the cloud in step when the signal comes and goes, without losing anyone's work.",
+      "status": {
+        "next": "More tests for flaky connections.",
+        "done": "Built a save-first queue and tests that check both sides end up the same."
+      }
+    },
+    {
+      "id": "vault",
+      "name": "Vault",
+      "role": "Database and RLS",
+      "department": "juno",
+      "focus": "Tables and row-level security, so one account can never see another's data.",
+      "status": {
+        "next": "Re-checking the rules whenever a table changes.",
+        "done": "Wrote the schema and the rules that keep each account's data separate."
+      }
+    },
+    {
+      "id": "cycle",
+      "name": "Cycle",
+      "role": "Billing",
+      "department": "juno",
+      "focus": "The software subscription only: plans, grace periods and honest pricing words.",
+      "status": {
+        "next": "Not started: card or provider billing waits for the owner to open an account.",
+        "done": "Manual bank-transfer billing is built, with receipts and a 14-day grace period."
+      }
+    },
+    {
+      "id": "pulse",
+      "name": "Pulse",
+      "role": "Team Health",
+      "department": "bastion",
+      "focus": "Checks that tone and flows are kind to people using the app, with nobody policed or shamed. Advice only, not clinical.",
+      "status": {
+        "next": "Reviewing kind wording for sensitive messages, such as fees.",
+        "done": "Reviewed the app for a people-first tone and signs of overload."
+      }
+    },
+    {
+      "id": "docket",
+      "name": "Docket",
+      "role": "Office Admin",
+      "department": "dockyard",
+      "focus": "The behind-the-scenes routine: invitations, support steps, records and checklists. Prepares only.",
+      "status": {
+        "next": "Keeping the pilot checklists current.",
+        "done": "Drafted the pilot checklists and a support routine."
+      }
+    },
+    {
+      "id": "courier",
+      "name": "Courier",
+      "role": "Email Lead",
+      "department": "juno",
+      "focus": "Every email the app could send: templates, plain-text versions, deliverability and drafts. Prepares only, never sends.",
+      "status": {
+        "next": "Waiting on a human decision before any sender is built.",
+        "done": "Drafted 19 email templates in three languages. Nothing sent."
+      }
+    }
+  ]
+}
