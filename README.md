@@ -17,7 +17,7 @@ The movement in the city is decoration. The agents only work when I ask them to,
 - **Scroll** for the directory of districts and agents.
 - **Pause motion** with the button. If your device is set to reduce motion, the page respects that.
 - **Use the keyboard** through the directory, which lists every agent.
-- **No WebGL?** The directory still shows.
+- **No WebGL?** A picture of the city shows instead, with a note on how to turn 3D on. The directory still works.
 
 There is no backend, no analytics, no build step and no library. The only outside request is for fonts, from Google Fonts.
 

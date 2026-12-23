@@ -425,6 +425,10 @@
       gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
       gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.DEPTH_COMPONENT24, w, h);
       gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE && !gl.isContextLost()) {
+        if (!hdr) throw new Error("This graphics card can't draw the city.");
+        hdr = false; canvas.width = 0; target = null; return resize();    // try again with simpler colours
+      }
       var bw = Math.max(1, w >> 2), bh = Math.max(1, h >> 2);
       target = { w: w, h: h, fbo: fbo, colour: colour, depth: depth, scene: texture(w, h), a: texture(bw, bh), b: texture(bw, bh) };
     }
@@ -518,7 +522,7 @@
       drawQuad();
     }
 
-    var frame = 0, last = 0, slow = 0, fast = 0;
+    var lost = 0, frame = 0, last = 0, slow = 0, fast = 0;
     function tick(now) {
       frame = 0;
       if (dead) return;
@@ -537,14 +541,22 @@
       if (any) lit = want;
       focus = still ? (any ? 1 : 0) : focus + ((any ? 1 : 0) - focus) * (1 - Math.exp(-dt * 7));
       if (!any && focus < 0.01) lit = want;
-      moveCamera(dt); draw();
+      moveCamera(dt);
+      try { draw(); } catch (e) { dead = true; console.warn("The 3D city stopped:", e); options.onFail(); return; }
       if (options.onFrame) options.onFrame();
       if (!still) request();
     }
     function request() { if (!frame && !dead && !document.hidden) frame = requestAnimationFrame(tick); }
 
-    canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); dead = true; });
-    canvas.addEventListener("webglcontextrestored", function () { dead = false; build(); request(); });
+    canvas.addEventListener("webglcontextlost", function (e) {
+      e.preventDefault(); dead = true;
+      lost = setTimeout(options.onFail, 2500);    // the browser usually gives the graphics back within a moment
+    });
+    canvas.addEventListener("webglcontextrestored", function () {
+      clearTimeout(lost);
+      try { build(); } catch (e) { options.onFail(); return; }
+      dead = false; options.onBack(); request();
+    });
     document.addEventListener("visibilitychange", function () { last = 0; request(); });
     window.addEventListener("resize", request);
     build(); request();

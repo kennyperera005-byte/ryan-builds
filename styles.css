@@ -66,7 +66,6 @@ main { position: relative; pointer-events: none; }
 .home { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 104px var(--edge) 88px; }
 /* A soft shade keeps the text readable over the city */
 .home::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 10, 9, 0.94) 0%, rgba(11, 10, 9, 0.82) 28%, rgba(11, 10, 9, 0) 56%); }
-.no-3d .home::before { display: none; }
 .intro, .hint { position: relative; }
 .intro { width: min(100%, 480px); }
 h1 { font-size: clamp(2.5rem, 5.2vw, 4.75rem); line-height: 1; letter-spacing: -0.03em; }
@@ -106,8 +105,10 @@ h2:focus { outline: none; }
 .detail dt { color: var(--soft); }
 footer { font-size: 0.875rem; color: var(--soft); display: grid; gap: 4px; }
 
-/* No WebGL: the page still works, without the city */
-.no-3d #city, .no-3d .hint { display: none; }
+/* No WebGL: a still picture takes the city's place */
+.no-3d body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("city.jpg") 60% 50% / cover no-repeat; }
+.no-3d #city, .no-3d .labels, .no-3d .tag, .no-3d .hint { display: none; }
+.no-city { position: absolute; left: var(--edge); bottom: 24px; max-width: 34rem; padding: 10px 14px; border-radius: 8px; background: rgba(11, 10, 9, 0.88); font-size: 0.9375rem; color: var(--ink); pointer-events: auto; }
 
 @media (max-width: 819px) {
   .top { padding-block: 8px; }
@@ -119,7 +120,7 @@ footer { font-size: 0.875rem; color: var(--soft); display: grid; gap: 4px; }
   .actions { margin-top: 24px; }
   .home .hint { bottom: 24px; right: var(--edge); padding: 8px 12px; border-radius: 8px; background: rgba(11, 10, 9, 0.82); font-size: 0.875rem; }
   .directory { display: block; padding-top: 44vh; padding-top: 44svh; }
-  .no-3d .directory { padding-top: 0; }
+  .no-city { right: var(--edge); font-size: 0.875rem; }
   .sheet { width: 100%; min-height: 56svh; padding: 32px var(--edge) 24px; background: var(--bg); border-right: 0; border-top: 1px solid var(--line); }
   .row:not(.agent) { grid-template-columns: 8px 1fr auto; row-gap: 4px; }
   .row:not(.agent) span:not(.count) { grid-area: 2 / 2 / 3 / 4; }

@@ -127,10 +127,13 @@
     });
   }
 
+  // Without 3D, a still picture of the city takes its place, with a note saying why
+  function no3d(on) { document.documentElement.classList.toggle("no-3d", on); $("no-city").hidden = !on; motion.hidden = on; }
+
   function startCity() {
-    try { city = window.createCity(canvas, data, { still: still, onFrame: function () { if (city) placeLabels(); } }); }
+    try { city = window.createCity(canvas, data, { still: still, onFrame: function () { if (city) placeLabels(); }, onFail: function () { no3d(true); }, onBack: function () { no3d(false); } }); }
     catch (e) { console.warn("The 3D city could not start:", e); }
-    if (!city) { document.documentElement.classList.add("no-3d"); return; }
+    if (!city) { no3d(true); return; }
     makeLabels();
 
     var from = null, moved = false;
