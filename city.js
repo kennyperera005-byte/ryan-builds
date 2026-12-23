@@ -522,7 +522,16 @@
       drawQuad();
     }
 
-    var lost = 0, frame = 0, last = 0, slow = 0, fast = 0;
+    var lost = 0, frame = 0, last = 0, slow = 0, smooth = 0, frames = 0, tries = 0;
+    // Slower computers draw fewer pixels so movement stays smooth, but never fewer than a normal
+    // screen has. Stutters while the page loads don't count, and sharpness returns once it can.
+    function sharpen(raw) {
+      if (frames < 60) return;
+      slow = raw > 0.04 ? slow + 1 : Math.max(0, slow - 0.5);
+      smooth = raw < 0.036 ? smooth + 1 : 0;
+      if (slow > 24 && ratio > 1) { ratio = Math.max(1, ratio * 0.8); slow = smooth = 0; tries++; }
+      else if (smooth > 150 && ratio < maxRatio && tries < 4) { ratio = Math.min(maxRatio, ratio * 1.25); smooth = 0; }
+    }
     function tick(now) {
       frame = 0;
       if (dead) return;
@@ -532,9 +541,7 @@
         clock += dt;
         if (!selected.district) spin += dt * 0.022;
         rise = Math.min(1, rise + dt / 2.2);
-        // Drop the resolution a little on slower computers, so movement stays smooth
-        if (raw < 0.2) { slow = raw > 0.04 ? slow + 1 : Math.max(0, slow - 0.5); fast++; }
-        if (slow > 24 && ratio > 0.75) { ratio = Math.max(0.75, ratio * 0.8); slow = 0; }
+        if (raw < 0.2) { frames++; sharpen(raw); }
       }
       var want = selected.district ? { agent: selected.tower ? selected.tower.id : -1, district: selected.district.index } : { agent: hovered, district: -1 };
       var any = want.agent > -1 || want.district > -1;
@@ -566,7 +573,7 @@
 
     return {
       districts: city.districts, towers: city.towers,
-      setStill: function (v) { still = v; if (v) rise = 1; last = 0; request(); },
+      setStill: function (v) { still = v; if (v) { rise = 1; ratio = maxRatio; } last = 0; request(); },
       setScroll: function (v) { scroll = v; request(); },
       select: function (districtId, agentIndex) {
         var d = districtId ? districtOf(districtId) : null;
@@ -597,7 +604,7 @@
         });
         return best;
       },
-      stats: function () { return { ratio: ratio, frames: fast, blocks: city.boxes.length + city.rounds.length, hdr: hdr }; }
+      stats: function () { return { ratio: ratio, frames: frames, blocks: city.boxes.length + city.rounds.length, hdr: hdr }; }
     };
   };
 })();
